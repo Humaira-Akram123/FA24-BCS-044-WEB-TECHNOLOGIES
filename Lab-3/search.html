@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Live Search</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 400px; margin: 40px auto; padding: 0 16px; }
+    input { width: 100%; padding: 10px; font-size: 16px; box-sizing: border-box; }
+    ul { list-style: none; padding: 0; }
+    li { padding: 8px 4px; border-bottom: 1px solid #ddd; }
+    #empty { color: #888; }
+  </style>
+</head>
+<body>
+  <h1>Products</h1>
+  <input id="search" type="text" placeholder="Search products..." autocomplete="off">
+  <ul id="list"></ul>
+  <p id="empty" hidden>No products found.</p>
+
+  <script>
+    const products = [
+      "Laptop", "Wireless Mouse", "Mechanical Keyboard", "USB-C Hub", "Monitor",
+      "Webcam", "Headphones", "External SSD", "Phone Charger", "Desk Lamp"
+    ];
+
+    const search = document.getElementById("search");
+    const list = document.getElementById("list");
+    const empty = document.getElementById("empty");
+
+    function render(items) {
+      list.innerHTML = "";
+      items.forEach(name => {
+        const li = document.createElement("li");
+        li.textContent = name;
+        list.appendChild(li);
+      });
+      empty.hidden = items.length > 0;
+    }
+
+    search.addEventListener("input", () => {
+      const term = search.value.trim().toLowerCase();
+      render(products.filter(p => p.toLowerCase().includes(term)));
+    });
+
+    render(products);
+  </script>
+</body>
+</html>
