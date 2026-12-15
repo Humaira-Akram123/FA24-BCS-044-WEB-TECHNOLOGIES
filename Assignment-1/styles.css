@@ -35,11 +35,11 @@ header.Intro {
     height: 140px;
     border-radius: 50%;
     border: 4px solid #ffffff;
-    object-fit: cover;
+    object-fit:cover;
 }
 
 .intro-text h1 {
-    font-size: 2.2rem;
+    font-size: 2.4rem;
     margin-bottom: 6px;
 }
 

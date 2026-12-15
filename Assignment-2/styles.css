@@ -105,7 +105,7 @@ body { font-family: 'Lora', Georgia, serif; }
     .accordion-button { font-family: 'Playfair Display', Georgia, serif; font-size: 1.1rem; box-shadow: none; }
     .accordion-body { font-size: 0.95rem; color: #555; }
  
-    /* no-JS mobile menu (checkbox toggle) */
+   
     .nav-check { position: absolute; opacity: 0; pointer-events: none; }
     .navbar-toggler { cursor: pointer; }
     @media (max-width: 991.98px) {
