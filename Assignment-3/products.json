@@ -1,0 +1,6 @@
+[
+  { "id": "blaze-men",     "name": "Blaze Men",     "price": 2400, "oldPrice": 2900, "image": "images/Blaze_Men.png" },
+  { "id": "young-lady",    "name": "Young Lady",    "price": 2999, "oldPrice": 3500, "image": "images/Young_Lady.png" },
+  { "id": "millionaire",   "name": "Millionaire",   "price": 2800, "oldPrice": 3400, "image": "images/Millionaire.png" },
+  { "id": "seven-springs", "name": "Seven Springs", "price": 3300, "oldPrice": 4200, "image": "images/Seven_Springs.png" }
+]
