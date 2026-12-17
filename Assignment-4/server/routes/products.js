@@ -4,12 +4,12 @@ const wrap = require("../middleware/asyncHandler");
 
 const router = express.Router();
 
-// GET /api/products — list all products
+
 router.get("/", wrap(async (req, res) => {
   res.status(200).json(await store.getProducts());
 }));
 
-// GET /api/products/:id — one product
+
 router.get("/:id", wrap(async (req, res) => {
   const id = Number(req.params.id);
   if (!Number.isInteger(id)) {

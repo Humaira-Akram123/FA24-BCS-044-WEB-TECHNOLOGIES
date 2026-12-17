@@ -36,7 +36,7 @@ function validateField(input) {
 const fields = [...form.querySelectorAll("input[name], textarea[name]")];
 
 fields.forEach((input) => {
-  input.addEventListener("input", () => validateField(input)); // real-time
+  input.addEventListener("input", () => validateField(input)); 
   input.addEventListener("blur", () => validateField(input));
 });
 
@@ -55,7 +55,7 @@ form.addEventListener("submit", async (e) => {
   e.preventDefault();
   messageBox.classList.add("d-none");
 
-  // Validate every field (no short-circuit) so all errors show at once.
+  
   const results = fields.map(validateField);
   if (results.includes(false)) {
     fields[results.indexOf(false)].focus();
@@ -77,7 +77,6 @@ form.addEventListener("submit", async (e) => {
       return;
     }
 
-    // 201 Created
     clearCart();
     document.getElementById("cart-area").hidden = true;
     document.getElementById("success-name").textContent = data.customer.name;

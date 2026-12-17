@@ -1,6 +1,3 @@
-// Shared cart logic — loaded on every page.
-// The cart lives in memory (`cart`) and is mirrored to localStorage so it
-// survives page changes (index.html -> cart.html).
 
 const CART_KEY = "aven-cart";
 
@@ -17,13 +14,13 @@ function loadCart() {
   }
 }
 
-let cart = loadCart(); // [{ id, qty }]  (id = product id from the API)
+let cart = loadCart(); 
 
 function saveCart() {
   try {
     localStorage.setItem(CART_KEY, JSON.stringify(cart));
   } catch {
-    /* storage unavailable: the in-memory cart still works for this page */
+   
   }
   updateCartCount();
 }

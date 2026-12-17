@@ -1,4 +1,4 @@
-// index.html — load products from GET /api/products and render the grid.
+
 
 const grid = document.getElementById("product-grid");
 

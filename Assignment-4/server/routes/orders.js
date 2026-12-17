@@ -5,7 +5,7 @@ const { validateFields } = require("../validators");
 
 const router = express.Router();
 
-// POST /api/orders — place an order.
+
 router.post("/", wrap(async (req, res) => {
   const { items, customer } = req.body || {};
 
@@ -17,7 +17,7 @@ router.post("/", wrap(async (req, res) => {
     return res.status(400).json({ error: "Validation failed.", details: errors });
   }
 
-  // Build order lines from the DATABASE prices, not from anything the browser sent.
+  
   const lines = [];
   for (const item of items) {
     const productId = Number(item?.productId);

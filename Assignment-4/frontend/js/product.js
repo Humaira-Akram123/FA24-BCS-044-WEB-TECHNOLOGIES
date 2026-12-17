@@ -1,4 +1,4 @@
-// product.html?id=2 — load one product from GET /api/products/:id and show its details.
+
 
 const id = Number(new URLSearchParams(window.location.search).get("id"));
 const view = document.getElementById("product-view");

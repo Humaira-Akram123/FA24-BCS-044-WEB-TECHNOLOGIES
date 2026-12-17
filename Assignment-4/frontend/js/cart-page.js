@@ -1,4 +1,4 @@
-// cart.html — list cart items, change quantity, remove, running total.
+
 
 let products = [];
 
@@ -8,7 +8,7 @@ const emptyMsg = document.getElementById("cart-empty");
 const summary = document.getElementById("cart-summary");
 const checkoutSection = document.getElementById("checkout-section");
 
-// Join cart entries ({id, qty}) with product data from GET /api/products.
+
 const cartLines = () =>
   cart
     .map((item) => ({ ...item, product: products.find((p) => p.id === item.id) }))

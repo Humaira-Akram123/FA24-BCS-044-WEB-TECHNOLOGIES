@@ -46,7 +46,7 @@ async function connect() {
   }
 }
 
-// ---- Data functions used by the routes ----
+
 async function getProducts() {
   return Product.find().select(HIDE).sort({ id: 1 }).lean();
 }
