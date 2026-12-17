@@ -1,4 +1,4 @@
-// Same rules as the frontend (js/checkout.js), re-checked on the server.
+
 const rules = {
   name: /^[A-Za-z][A-Za-z .'-]{1,49}$/,
   email: /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/,
@@ -13,7 +13,6 @@ const messages = {
   address: "Enter your full delivery address (10-150 characters).",
 };
 
-// Returns { field: message } for every field that is missing or invalid.
 function validateFields(obj, fields) {
   const errors = {};
   for (const f of fields) {
