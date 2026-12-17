@@ -1,0 +1,102 @@
+body {
+    font-family: system-ui, sans-serif;
+    max-width: 400px;
+    margin: 40px auto;
+    padding: 0 16px;
+}
+
+label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    font-size: 16px;
+    box-sizing: border-box;
+    border: 2px solid #ccc;
+    border-radius: 4px;
+}
+
+input.valid {
+    border-color: #2e9e4f;
+}
+
+input.invalid {
+    border-color: #d93025;
+}
+
+#msg {
+    margin-top: 8px;
+    min-height: 1.2em;
+}
+
+.ok {
+    color: #2e9e4f;
+}
+
+.err {
+    color: #d93025;
+}
+
+body {
+    font-family: system-ui, sans-serif;
+    max-width: 400px;
+    margin: 40px auto;
+    padding: 0 16px;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    font-size: 16px;
+    box-sizing: border-box;
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+}
+
+li {
+    padding: 8px 4px;
+    border-bottom: 1px solid #ddd;
+}
+
+#empty {
+    color: #888;
+}
+
+body {
+    font-family: system-ui, sans-serif;
+    display: grid;
+    place-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+.stepper {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+button {
+    width: 40px;
+    height: 40px;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+button:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+}
+
+#qty {
+    min-width: 40px;
+    text-align: center;
+    font-size: 24px;
+}
