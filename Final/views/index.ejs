@@ -1,0 +1,95 @@
+<%- include('partials/header', { hero: true }) %>
+
+  <section class="collections">
+    <div class="container-xl">
+      <h2 class="text-center mb-5">Our Product Collections</h2>
+      <div class="row g-4">
+        <% collections.forEach((c) => { %>
+          <div class="col-6 col-lg-3">
+            <a class="collection-card" href="/?category=<%= encodeURIComponent(c.category) %>#products">
+              <img src="<%= c.image %>" alt="<%= c.alt %>">
+              <span><%= c.category %></span>
+            </a>
+          </div>
+        <% }) %>
+      </div>
+    </div>
+  </section>
+
+  <section class="bestsellers" id="products">
+    <div class="container-xl">
+      <h2 class="text-center mb-4">Our Perfumes</h2>
+
+      <!-- Search, category and sort: pre-filled with the current values -->
+      <form class="filter-bar row g-2 justify-content-center mb-4" method="get" action="/#products">
+        <div class="col-12 col-md-4">
+          <input type="search" name="q" class="form-control" placeholder="Search perfumes" aria-label="Search perfumes" value="<%= params.q %>">
+        </div>
+        <div class="col-6 col-md-3">
+          <select name="category" class="form-select" aria-label="Category">
+            <option value="">All categories</option>
+            <% categories.forEach((c) => { %>
+              <option value="<%= c %>" <%= params.category === c ? "selected" : "" %>><%= c %></option>
+            <% }) %>
+          </select>
+        </div>
+        <div class="col-6 col-md-3">
+          <select name="sort" class="form-select" aria-label="Sort by">
+            <option value="newest" <%= params.sort === "newest" ? "selected" : "" %>>Newest</option>
+            <option value="price_asc" <%= params.sort === "price_asc" ? "selected" : "" %>>Price: low to high</option>
+            <option value="price_desc" <%= params.sort === "price_desc" ? "selected" : "" %>>Price: high to low</option>
+          </select>
+        </div>
+        <div class="col-12 col-md-2 d-grid">
+          <button type="submit" class="btn btn-shop">Search</button>
+        </div>
+      </form>
+
+      <% if (collectionEmpty) { %>
+        <p class="text-center my-5">No products available</p>
+      <% } else { %>
+        <p class="text-center results-count mb-4">Showing <%= products.length %> of <%= total %> products</p>
+
+        <% if (total === 0) { %>
+          <p class="text-center my-5">No products match your search</p>
+        <% } else { %>
+          <div class="row g-4">
+            <% products.forEach((p) => { %>
+              <div class="col-6 col-lg-3">
+                <a class="product-card" href="/products/<%= p._id %>">
+                  <% if (p.oldPrice && p.oldPrice > p.price) { %><span class="badge-sale">ON SALE</span><% } %>
+                  <% if (p.stock === 0) { %>
+                    <span class="badge-stock badge-out">Out of stock</span>
+                  <% } else if (p.stock < L) { %>
+                    <span class="badge-stock badge-low">Low stock</span>
+                  <% } %>
+                  <img src="<%= imgSrc(p.image) %>" alt="<%= p.name %> perfume">
+                  <p class="product-name"><%= p.name %></p>
+                  <span class="price"><%= formatPKR(p.price) %></span><% if (p.oldPrice && p.oldPrice > p.price) { %><span class="price price-old"><%= formatPKR(p.oldPrice) %></span><% } %>
+                </a>
+              </div>
+            <% }) %>
+          </div>
+
+          <!-- Previous / numbered pages / Next. Every link keeps q, category and sort. -->
+          <nav aria-label="Product pages" class="mt-5">
+            <ul class="pagination justify-content-center">
+              <li class="page-item <%= page <= 1 ? 'disabled' : '' %>">
+                <% if (page <= 1) { %><span class="page-link">Previous</span><% } else { %><a class="page-link" href="<%= pageUrl(page - 1) %>">Previous</a><% } %>
+              </li>
+              <% for (let n = 1; n <= totalPages; n++) { %>
+                <li class="page-item <%= n === page ? 'active' : '' %>">
+                  <a class="page-link" href="<%= pageUrl(n) %>" <%- n === page ? 'aria-current="page"' : "" %>><%= n %></a>
+                </li>
+              <% } %>
+              <li class="page-item <%= page >= totalPages ? 'disabled' : '' %>">
+                <% if (page >= totalPages) { %><span class="page-link">Next</span><% } else { %><a class="page-link" href="<%= pageUrl(page + 1) %>">Next</a><% } %>
+              </li>
+            </ul>
+          </nav>
+        <% } %>
+      <% } %>
+    </div>
+  </section>
+
+<%- include('partials/footer') %>

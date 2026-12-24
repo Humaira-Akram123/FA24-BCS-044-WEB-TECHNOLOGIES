@@ -1,0 +1,64 @@
+<%- include('../partials/header', { hero: false }) %>
+
+  <main class="cart-page">
+    <div class="container-xl admin-box">
+      <%- include('../partials/adminbar') %>
+
+      <h1 class="text-center mb-4"><%= heading %></h1>
+
+      <% if (errors.length) { %>
+        <div class="alert alert-danger form-errors" role="alert">
+          <ul>
+            <% errors.forEach((message) => { %><li><%= message %></li><% }) %>
+          </ul>
+        </div>
+      <% } %>
+
+      <form method="post" action="<%= action %>" novalidate>
+        <div class="mb-3">
+          <label for="name" class="form-label">Name</label>
+          <input id="name" name="name" type="text" class="form-control" value="<%= values.name || '' %>">
+        </div>
+
+        <div class="mb-3">
+          <label for="category" class="form-label">Category</label>
+          <select id="category" name="category" class="form-select">
+            <option value="">Choose a category</option>
+            <% categories.forEach((c) => { %>
+              <option value="<%= c %>" <%= values.category === c ? "selected" : "" %>><%= c %></option>
+            <% }) %>
+          </select>
+        </div>
+
+        <div class="row g-3 mb-3">
+          <div class="col-md-4">
+            <label for="price" class="form-label">Price (PKR)</label>
+            <input id="price" name="price" type="text" inputmode="decimal" class="form-control" value="<%= values.price ?? '' %>">
+          </div>
+          <div class="col-md-4">
+            <label for="oldPrice" class="form-label">Old price (optional)</label>
+            <input id="oldPrice" name="oldPrice" type="text" inputmode="decimal" class="form-control" value="<%= values.oldPrice ?? '' %>">
+          </div>
+          <div class="col-md-4">
+            <label for="stock" class="form-label">Stock</label>
+            <input id="stock" name="stock" type="text" inputmode="numeric" class="form-control" placeholder="10" value="<%= values.stock ?? '' %>">
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label for="image" class="form-label">Image path (optional)</label>
+          <input id="image" name="image" type="text" class="form-control" placeholder="/images/Blaze_Men.png" value="<%= values.image || '' %>">
+        </div>
+
+        <div class="mb-3">
+          <label for="description" class="form-label">Description (optional)</label>
+          <textarea id="description" name="description" rows="5" class="form-control"><%= values.description || '' %></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-shop"><%= submitLabel %></button>
+        <a href="/admin/products" class="btn btn-link">Cancel</a>
+      </form>
+    </div>
+  </main>
+
+<%- include('../partials/footer') %>

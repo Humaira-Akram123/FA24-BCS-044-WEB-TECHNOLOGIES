@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" role="img" aria-label="Image coming soon">
+  <rect width="400" height="500" fill="#f5efe8"/>
+  <rect x="165" y="130" width="70" height="40" rx="6" fill="#e8dccf"/>
+  <rect x="140" y="170" width="120" height="190" rx="18" fill="#e8dccf" stroke="#d6c6b3" stroke-width="3"/>
+  <text x="200" y="285" text-anchor="middle" font-family="Georgia, serif" font-size="30" letter-spacing="4" fill="#4a2c2a">AVEN</text>
+  <text x="200" y="420" text-anchor="middle" font-family="Georgia, serif" font-size="16" fill="#8a7f76">Image coming soon</text>
+</svg>

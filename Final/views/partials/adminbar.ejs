@@ -1,0 +1,13 @@
+<%# Small toolbar shown on admin pages, with Logout only while the admin is logged in %>
+<% if (locals.isAdmin) { %>
+  <div class="admin-bar d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+    <div class="admin-links">
+      <a href="/admin/products">All products</a>
+      <a href="/admin/products/new">Add product</a>
+      <a href="/">View shop</a>
+    </div>
+    <form method="post" action="/admin/logout">
+      <button type="submit" class="btn btn-shop btn-sm-shop">Logout</button>
+    </form>
+  </div>
+<% } %>

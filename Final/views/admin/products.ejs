@@ -1,0 +1,42 @@
+<%- include('../partials/header', { hero: false }) %>
+
+  <main class="cart-page">
+    <div class="container-xl">
+      <%- include('../partials/adminbar') %>
+
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+        <h1 class="m-0">Manage products</h1>
+        <a href="/admin/products/new" class="btn btn-shop">Add product</a>
+      </div>
+
+      <% if (products.length === 0) { %>
+        <p class="text-center my-5">No products yet. <a href="/admin/products/new">Add the first one</a>.</p>
+      <% } else { %>
+        <div class="table-responsive">
+          <table class="table align-middle admin-table">
+            <thead>
+              <tr><th>Name</th><th>Category</th><th>Price</th><th>Stock</th><th class="text-end">Actions</th></tr>
+            </thead>
+            <tbody>
+              <% products.forEach((p) => { %>
+                <tr>
+                  <td><%= p.name %></td>
+                  <td><%= p.category %></td>
+                  <td class="text-nowrap"><%= formatPKR(p.price) %></td>
+                  <td><%= p.stock %></td>
+                  <td class="text-end text-nowrap">
+                    <a href="/admin/products/<%= p._id %>/edit" class="btn btn-shop btn-sm-shop">Edit</a>
+                    <form method="post" action="/admin/products/<%= p._id %>/delete" class="d-inline">
+                      <button type="submit" class="btn-delete">Delete</button>
+                    </form>
+                  </td>
+                </tr>
+              <% }) %>
+            </tbody>
+          </table>
+        </div>
+      <% } %>
+    </div>
+  </main>
+
+<%- include('../partials/footer') %>

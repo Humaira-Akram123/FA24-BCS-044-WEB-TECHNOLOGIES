@@ -1,0 +1,51 @@
+<%- include('partials/header', { hero: false }) %>
+
+  <main class="product">
+    <div class="container-xl">
+      <div class="row g-5">
+        <div class="col-12 col-md-6">
+          <img class="product-img" src="<%= imgSrc(product.image) %>" alt="<%= product.name %> perfume">
+        </div>
+
+        <div class="col-12 col-md-6">
+          <p class="product-category mb-2"><%= product.category %></p>
+          <h1 class="product-title mb-3"><%= product.name %></h1>
+
+          <p class="mb-3">
+            <span class="p-price"><%= formatPKR(product.price) %></span>
+            <% if (product.oldPrice && product.oldPrice > product.price) { %>
+              <span class="p-old"><%= formatPKR(product.oldPrice) %></span>
+              <span class="save-badge">Save <%= formatPKR(product.oldPrice - product.price) %></span>
+            <% } %>
+          </p>
+
+          <% if (product.stock > 0) { %>
+            <p class="stock-status stock-in"><i class="bi bi-check-circle"></i> In stock</p>
+          <% } else { %>
+            <p class="stock-status stock-out"><i class="bi bi-x-circle"></i> Out of stock</p>
+          <% } %>
+
+          <div class="product-desc mb-4">
+            <% (product.description || "").split(/\r?\n+/).filter(Boolean).forEach((line) => { %>
+              <p><%= line %></p>
+            <% }) %>
+          </div>
+
+          <div class="info">
+            <details>
+              <summary>Delivery &amp; Payment</summary>
+              <p class="info-body">Delivery across Pakistan. Cash on delivery and online payment available.</p>
+            </details>
+            <details>
+              <summary>How to Wear</summary>
+              <p class="info-body">Spray on pulse points such as the wrists and neck, from about 15 cm away. Don't rub.</p>
+            </details>
+          </div>
+
+          <a href="/#products" class="btn btn-shop mt-4">Back to all perfumes</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+<%- include('partials/footer') %>
