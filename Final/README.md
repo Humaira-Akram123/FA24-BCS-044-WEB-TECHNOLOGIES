@@ -43,6 +43,10 @@ Admin panel: http://localhost:3000/admin/login
 |---|---|---|
 | GET | `/` | Home page: product grid with `q`, `category`, `sort`, `page` (4 per page) |
 | GET | `/products/:id` | Product page (styled 404 for an invalid or unknown id) |
+| GET | `/cart` | Shows the cart (kept in the session) |
+| POST | `/cart/add` | Adds a product to the cart (quantity never above stock or 99) |
+| POST | `/cart/update` | Sets a new quantity (0 removes the item) |
+| POST | `/cart/remove` | Removes a product from the cart |
 | GET | `/admin/login` | Admin login form |
 | POST | `/admin/login` | Checks `ADMIN_PASSWORD`; sets `req.session.isAdmin`; 401 on failure |
 | POST | `/admin/logout` | Destroys the session |
@@ -62,10 +66,10 @@ Every `/admin` route except the login page goes through `requireAdmin`.
 New files:
 - `app.js`, `config.js`, `seed.js`, `package.json`, `.env.example`, `.gitignore`
 - `models/Product.js`
-- `routes/shop.js`, `routes/admin.js`
+- `routes/shop.js`, `routes/admin.js`, `routes/cart.js` (extra: session cart, not part of the six tasks)
 - `middleware/requireAdmin.js`
 - `lib/connectDb.js`, `lib/listQuery.js`, `lib/notFound.js`
-- `views/index.ejs`, `views/product.ejs`, `views/404.ejs`, `views/500.ejs`
+- `views/index.ejs`, `views/product.ejs`, `views/cart.ejs`, `views/404.ejs`, `views/500.ejs`
 - `views/partials/header.ejs`, `views/partials/footer.ejs`, `views/partials/adminbar.ejs`
 - `views/admin/login.ejs`, `views/admin/products.ejs`, `views/admin/form.ejs`
 - `public/images/placeholder.svg`, `public/images/sultan_oud.png` (resized copy of `Sultan_OUD (1).png`)
@@ -75,7 +79,7 @@ Moved or edited:
 - `server/middleware/logger.js` and `asyncHandler.js` are now `middleware/logger.js` and `middleware/asyncHandler.js`
 - `frontend/index.html` is now `views/index.ejs`; `frontend/product.html` is now `views/product.ejs`; the header and footer moved into partials
 
-Removed (not part of the final): the `server/` JSON API and in-memory store, the cart and checkout pages and scripts (`cart.html`, `js/`).
+Removed: the `server/` JSON API and in-memory store, and the browser-side cart, checkout and `js/` scripts. The cart is now rebuilt on the server (`routes/cart.js`, `views/cart.ejs`) and stored in the session; there is no checkout.
 
 ## AI tools used
 

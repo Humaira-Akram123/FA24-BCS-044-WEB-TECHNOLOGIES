@@ -202,3 +202,11 @@ a.btn-shop { text-decoration: none; display: inline-block; }
 .btn-delete:hover { background: #b3261e; color: #fff; }
 .form-errors ul { margin: 0; padding-left: 1.2rem; }
 .btn-link { color: #4a2c2a; }
+
+/* ---- Final: session cart ---- */
+.qty form { display: contents; }
+.cart-name { color: #111; text-decoration: none; }
+.cart-name:hover { text-decoration: underline; }
+.btn-cart:disabled { background: #e8dccf; border-color: #e8dccf; color: #111; flex: 0 0 auto; padding: 0 24px; }
+.product-card form { margin: 0; }
+.btn-remove { cursor: pointer; }

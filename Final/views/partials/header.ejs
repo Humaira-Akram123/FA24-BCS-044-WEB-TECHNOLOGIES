@@ -29,7 +29,7 @@
         <div class="icons d-flex gap-3">
           <a href="/#products" aria-label="Search"><i class="bi bi-search"></i></a>
           <a href="<%= locals.isAdmin ? '/admin/products' : '/admin/login' %>" aria-label="Account"><i class="bi bi-person"></i></a>
-          <a href="#" aria-label="Cart"><i class="bi bi-bag"></i></a>
+          <a href="/cart" class="cart-link" aria-label="Cart"><i class="bi bi-bag"></i><% if (locals.cartCount > 0) { %><span class="cart-count"><%= cartCount %></span><% } %></a>
         </div>
         <button class="navbar-toggler border-0 p-1 d-lg-none" type="button"
                 data-bs-toggle="collapse" data-bs-target="#mainNav"

@@ -56,17 +56,23 @@
           <div class="row g-4">
             <% products.forEach((p) => { %>
               <div class="col-6 col-lg-3">
-                <a class="product-card" href="/products/<%= p._id %>">
+                <div class="product-card">
                   <% if (p.oldPrice && p.oldPrice > p.price) { %><span class="badge-sale">ON SALE</span><% } %>
                   <% if (p.stock === 0) { %>
                     <span class="badge-stock badge-out">Out of stock</span>
                   <% } else if (p.stock < L) { %>
                     <span class="badge-stock badge-low">Low stock</span>
                   <% } %>
-                  <img src="<%= imgSrc(p.image) %>" alt="<%= p.name %> perfume">
-                  <p class="product-name"><%= p.name %></p>
+                  <a class="product-link" href="/products/<%= p._id %>">
+                    <img src="<%= imgSrc(p.image) %>" alt="<%= p.name %> perfume">
+                    <p class="product-name"><%= p.name %></p>
+                  </a>
                   <span class="price"><%= formatPKR(p.price) %></span><% if (p.oldPrice && p.oldPrice > p.price) { %><span class="price price-old"><%= formatPKR(p.oldPrice) %></span><% } %>
-                </a>
+                  <form method="post" action="/cart/add">
+                    <input type="hidden" name="productId" value="<%= p._id %>">
+                    <input type="hidden" name="qty" value="1">
+                    <button type="submit" class="btn btn-add w-100 mt-3" <%= p.stock === 0 ? "disabled" : "" %>><%= p.stock === 0 ? "Out of stock" : "Add to Cart" %></button>
+                  </form>
               </div>
             <% }) %>
           </div>

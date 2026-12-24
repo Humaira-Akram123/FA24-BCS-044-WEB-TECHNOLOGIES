@@ -8,6 +8,7 @@ const connectDb = require("./lib/connectDb");
 const logger = require("./middleware/logger");
 const shopRoutes = require("./routes/shop");
 const adminRoutes = require("./routes/admin");
+const cartRoutes = require("./routes/cart");
 const { L } = require("./config");
 
 const app = express();
@@ -37,6 +38,9 @@ app.use((req, res, next) => {
   res.locals.isAdmin = Boolean(req.session && req.session.isAdmin);
   res.locals.flashSuccess = req.flash("success");
   res.locals.flashError = req.flash("error");
+  res.locals.cartCount = Array.isArray(req.session && req.session.cart)
+    ? req.session.cart.reduce((sum, i) => sum + i.qty, 0)
+    : 0;
   res.locals.L = L;
   res.locals.formatPKR = (n) =>
     `Rs.${Number(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} PKR`;
@@ -50,6 +54,7 @@ app.use((req, res, next) => {
 
 // 4. Routes
 app.use("/", shopRoutes);
+app.use("/cart", cartRoutes);
 app.use("/admin", adminRoutes);
 
 // 5. Anything else: styled 404

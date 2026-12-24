@@ -25,6 +25,17 @@
             <p class="stock-status stock-out"><i class="bi bi-x-circle"></i> Out of stock</p>
           <% } %>
 
+          <% if (product.stock > 0) { %>
+            <form method="post" action="/cart/add" class="d-flex align-items-center gap-3 mb-4">
+              <input type="hidden" name="productId" value="<%= product._id %>">
+              <label class="visually-hidden" for="qty">Quantity</label>
+              <input id="qty" class="qty-input" type="number" name="qty" value="1" min="1" max="<%= Math.min(99, product.stock) %>">
+              <button type="submit" class="btn-cart">Add to cart</button>
+            </form>
+          <% } else { %>
+            <button type="button" class="btn-cart mb-4" disabled>Out of stock</button>
+          <% } %>
+
           <div class="product-desc mb-4">
             <% (product.description || "").split(/\r?\n+/).filter(Boolean).forEach((line) => { %>
               <p><%= line %></p>
